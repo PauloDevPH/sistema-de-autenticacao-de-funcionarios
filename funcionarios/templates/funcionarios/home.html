@@ -1,0 +1,7 @@
+<h1>Bem-vindo à Empresa!</h1>
+<p>Esta página é aberta para visitantes.</p>
+{% if not user.is_authenticated %}
+    <a href="{% url 'login' %}">Fazer Login de Funcionário</a>
+{% else %}
+    <a href="{% url 'painel_geral' %}">Ir para o Painel</a>
+{% endif %}

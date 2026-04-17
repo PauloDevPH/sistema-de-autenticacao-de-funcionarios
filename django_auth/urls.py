@@ -14,12 +14,14 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import path, include
+from funcionarios.views import home_publica, PainelFuncionarioView, PerfilFuncionarioView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('usuarios.urls')),
-]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('', home_publica, name='home'), # Página inicial pública
+    path('painel/', PainelFuncionarioView.as_view(), name='painel_geral'), # Área restrita
+    path('perfil/', PerfilFuncionarioView.as_view(), name='perfil'), # Perfil restrito
+    path('', include('usuarios.urls')), # Puxa o Login/Logout do professor
+]
